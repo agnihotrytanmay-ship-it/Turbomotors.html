@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Turbo Motors Tycoon</title>
+<style>
+body { background:#121212; color:white; text-align:center; font-family:Arial; }
+button { margin:6px; padding:8px; }
+.car { width:260px; height:90px; margin:20px auto; border-radius:20px; }
+</style>
+</head>
+<body>
+
+<h1>🚗 Turbo Motors Tycoon</h1>
+
+<p>💰 Money: ₹ <span id="money">800000</span></p>
+<p>📈 Reputation: <span id="rep">50</span>%</p>
+<p>🏭 Factory Level: <span id="factory">1</span></p>
+
+<div class="car" id="car" style="background:red;"></div>
+
+<h3>🚘 Select Car Model</h3>
+<button onclick="selectModel('Hatchback',200000)">Hatchback</button>
+<button onclick="selectModel('Sedan',400000)">Sedan</button>
+<button onclick="selectModel('Supercar',700000)">Supercar</button>
+
+<h3>🔧 Engine Upgrade</h3>
+<button onclick="setEngine(150,150000)">Stock 150HP</button>
+<button onclick="setEngine(300,300000)">Turbo 300HP</button>
+<button onclick="setEngine(500,500000)">V8 500HP</button>
+
+<h3>🏭 Upgrade Factory</h3>
+<button onclick="upgradeFactory()">Upgrade Factory (₹500000)</button>
+
+<h3>🚗 Produce & Sell</h3>
+<button onclick="sellCar()">Sell Car</button>
+
+<p>Current Model: <span id="model">Hatchback</span></p>
+<p>Horsepower: <span id="hp">150</span></p>
+
+<script>
+let money = 800000;
+let reputation = 50;
+let factoryLevel = 1;
+let engineHP = 150;
+let engineCost = 150000;
+let modelCost = 200000;
+let currentModel = "Hatchback";
+
+function selectModel(model,cost){
+ currentModel = model;
+ modelCost = cost;
+ document.getElementById("model").innerText = model;
+}
+
+function setEngine(hp,cost){
+ engineHP = hp;
+ engineCost = cost;
+ document.getElementById("hp").innerText = hp;
+}
+
+function upgradeFactory(){
+ if(money >= 500000){
+   money -= 500000;
+   factoryLevel++;
+   document.getElementById("factory").innerText = factoryLevel;
+   updateMoney();
+ }
+}
+
+function sellCar(){
+ let totalCost = modelCost + engineCost;
+ if(money < totalCost){
+   alert("Not enough money!");
+   return;
+ }
+
+ money -= totalCost;
+
+ let salePrice = (engineHP * 2500) + (factoryLevel * 50000);
+ money += salePrice;
+
+ reputation += engineHP / 200;
+ if(reputation > 100) reputation = 100;
+
+ randomEvent();
+
+ updateMoney();
+ document.getElementById("rep").innerText = Math.floor(reputation);
+}
+
+function randomEvent(){
+ let chance = Math.random();
+ if(chance < 0.2){
+   money -= 100000;
+   alert("⚠ Engine Failure! Lost ₹100000");
+ }
+}
+
+function updateMoney(){
+ document.getElementById("money").innerText = money;
+}
+</script>
+
+</body>
+</html>
